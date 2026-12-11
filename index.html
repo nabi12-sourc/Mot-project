@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somaliland MoT&RD | E-Government Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div style="width:50px;height:50px;background:var(--primary-color);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.1rem;">SL</div>
+            <div>
+                <h1 style="font-size:1.15rem;margin:0;color:var(--primary-color);">MoT&RD</h1>
+                <p style="font-size:0.72rem;color:var(--text-light);margin:0;">Republic of Somaliland</p>
+            </div>
+        </div>
+        <div class="flex gap-4 items-center">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="login.html" class="btn btn-outline" style="padding:0.5rem 1.25rem;">Login</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section class="hero animate-fade-in">
+        <div class="container">
+            <div style="display:inline-block;padding:0.4rem 1rem;background:var(--primary-light);color:var(--primary-color);border-radius:2rem;font-weight:600;font-size:0.85rem;margin-bottom:1rem;">
+                Official E-Government Portal
+            </div>
+            <h1 class="hero-title">Modern Transport Solutions<br>for Somaliland</h1>
+            <p style="font-size:1.15rem;color:var(--text-light);max-width:580px;margin:0 auto 2rem;">
+                Apply for driving licenses, register vehicles, and manage payments — fast, secure, and paperless.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="login.html" class="btn btn-primary">
+                    <i class="fa-solid fa-id-card" style="margin-right:0.5rem;"></i> Apply for License
+                </a>
+                <a href="login.html" class="btn btn-outline">
+                    <i class="fa-solid fa-magnifying-glass" style="margin-right:0.5rem;"></i> Track Application
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Cards -->
+    <section id="services" class="container" style="padding:3rem 0;">
+        <div style="text-align:center;margin-bottom:2rem;">
+            <h2 style="margin-bottom:0.5rem;">Who are you?</h2>
+            <p style="color:var(--text-light);">Select the portal that applies to you</p>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;">
+
+            <div class="card">
+                <div style="width:50px;height:50px;background:var(--primary-light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                    <i class="fa-solid fa-user" style="color:var(--primary-color);font-size:1.4rem;"></i>
+                </div>
+                <h3>Citizen Portal</h3>
+                <p style="color:var(--text-light);margin:0.5rem 0 1.5rem;">
+                    New licenses, renewals, vehicle registration and payments.
+                </p>
+                <a href="login.html" class="btn btn-primary w-full">Enter as Citizen</a>
+            </div>
+
+            <div class="card">
+                <div style="width:50px;height:50px;background:#fff7ed;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+                    <i class="fa-solid fa-building-columns" style="color:var(--secondary-color);font-size:1.4rem;"></i>
+                </div>
+                <h3>Ministry Staff</h3>
+                <p style="color:var(--text-light);margin:0.5rem 0 1.5rem;">
+                    Registrars and officers — review and process applications.
+                </p>
+                <button class="btn btn-outline w-full" onclick="auth.login('admin')">Staff Login</button>
+                <p style="font-size:0.75rem;color:var(--text-light);margin-top:0.5rem;text-align:center;">
+                    Demo: admin@mot.gov.sl / admin123
+                </p>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+<footer style="background:var(--text-dark);color:white;padding:2.5rem 0;margin-top:3rem;">
+    <div class="container flex justify-between items-center">
+        <div>
+            <h4 style="color:white;margin-bottom:0.25rem;">MoT&RD Somaliland</h4>
+            <p style="color:var(--text-light);font-size:0.85rem;">© 2026 Ministry of Transport. All rights reserved.</p>
+        </div>
+        <div class="flex gap-4">
+            <a href="#" style="color:var(--text-light);">Privacy</a>
+            <a href="#" style="color:var(--text-light);">Terms</a>
+            <a href="#" style="color:var(--text-light);">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

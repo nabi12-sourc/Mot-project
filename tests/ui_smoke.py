@@ -1,0 +1,33 @@
+from playwright.sync_api import sync_playwright
+B="http://localhost:5000"  # start server.py on an empty DB first; needs `pip install playwright`
+with sync_playwright() as p:
+    b=p.chromium.launch(); pg=b.new_page(); errs=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.goto(B+'/signup.html'); pg.fill('#name','Test <b>User</b>'); pg.fill('#email','ui@x.so'); pg.fill('#password','secret1')
+    pg.click('button[type=submit]'); pg.wait_for_url('**/dashboard.html**')
+    pg.goto(B+'/dashboard.html#admin-applications'); pg.wait_for_timeout(500)
+    print('citizen->admin url redirected:', pg.url.endswith('#dashboard-home'))
+    pg.goto(B+'/dashboard.html#new-application'); pg.wait_for_timeout(300)
+    pg.check('input[value=B]')
+    for n,v in dict(fullName='<img src=x onerror=window.xss=1>',motherName='X',dob='1999-01-01',pob='H',village='H',contact='1').items(): pg.fill(f'[name={n}]',v)
+    pg.check('[name=medicalCheck]'); pg.check('[name=certify]'); pg.click('#license-form button[type=submit]')
+    pg.wait_for_url('**#payments?id=APP-*'); pg.wait_for_timeout(500)
+    url=pg.url; print('pay page ref:',pg.inner_text('#pay-ref'))
+    pg.reload(); pg.wait_for_timeout(600); print('after refresh ref kept:',pg.inner_text('#pay-ref')==url.split('id=')[1])
+    pg.click('#pay-body button >> nth=1'); pg.wait_for_url('**#application-detail?id=*'); pg.wait_for_timeout(500)
+    print('detail status:',pg.inner_text('#detail-card .badge'),'| breadcrumb:',pg.inner_text('#breadcrumb').replace('\n',' '))
+    pg.goto(B+'/dashboard.html#application-detail?id=APP-NOPE'); pg.wait_for_timeout(400); print('missing record:','not found' in pg.inner_text('#detail-card'))
+    pg.goto(B+'/dashboard.html#payments?id=APP-NOPE'); pg.wait_for_timeout(400); print('pay missing:','not found' in pg.inner_text('#pay-msg'))
+    pg.click('text=Logout'); pg.wait_for_url('**/index.html')
+    # admin
+    pg.goto(B+'/login.html'); pg.fill('#email','admin@mot.gov.sl'); pg.fill('#password','admin123'); pg.click('button[type=submit]'); pg.wait_for_url('**/dashboard.html**'); pg.wait_for_timeout(600)
+    print('admin stats:',pg.inner_text('#admin-stats').replace('\n',' '))
+    pg.click('#admin-stats .stat-card >> nth=1'); pg.wait_for_timeout(600)
+    print('drilldown url:',pg.url.split('#')[1],'| rows:',pg.locator('#admin-table-body tr').count(),'| filter value:',pg.input_value('#f-status'))
+    print('XSS fired:',pg.evaluate('window.xss===1'),'| name shown as text:','<img' in pg.inner_text('#admin-table-body'))
+    pg.click('#admin-table-body a >> nth=0'); pg.wait_for_timeout(500); pg.go_back(); pg.wait_for_timeout(500)
+    print('back keeps filter:',pg.input_value('#f-status'))
+    pg.goto(B+'/dashboard.html#admin-applications?status=In%20Review'); pg.wait_for_timeout(500)
+    pg.once('dialog',lambda d:d.accept()); pg.click('text=Approve >> nth=0'); pg.wait_for_timeout(800)
+    print('after approve, In Review rows:',pg.locator('#admin-table-body .badge-blue').count())
+    print('JS errors:',errs); b.close()

@@ -1,0 +1,17 @@
+{
+  "name": "somaliland-mot-elicence",
+  "version": "1.0.0",
+  "description": "Somaliland Ministry of Transport & Roads Development — eLicence Web Portal",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "abdikarim",
+  "license": "MIT",
+  "main": "index.js",
+  "keywords": [],
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "sql.js": "^1.14.1"
+  }
+}

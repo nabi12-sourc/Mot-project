@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Somaliland MoT&RD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ai.css">
+    <style>
+        /* Stat Cards */
+        .stat-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.25rem 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stat-num { font-size: 2rem; font-weight: 700; color: var(--primary-color); }
+        .stat-num.warn { color: #C05621; }
+        .stat-label { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.25rem; }
+        .stat-icon { font-size: 2rem; opacity: 0.15; }
+
+        /* Table */
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .data-table th {
+            padding: 0.75rem 1rem; text-align: left; font-size: 0.78rem;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            color: var(--text-light); border-bottom: 2px solid #f3f4f6;
+        }
+        .data-table td { padding: 0.9rem 1rem; border-bottom: 1px solid #f9fafb; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover td { background: #fafffe; }
+
+        /* License Card */
+        .license-card {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #006233 100%);
+            color: white; border-radius: 1rem; padding: 1.75rem 2rem;
+            position: relative; overflow: hidden; margin-bottom: 1.5rem;
+        }
+        .license-card::after {
+            content: attr(data-grade);
+            position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%);
+            font-size: 5rem; font-weight: 900; opacity: 0.12; letter-spacing: -4px;
+        }
+        .lc-number { font-size: 1.3rem; font-weight: 700; letter-spacing: 2px; margin: 0.5rem 0; }
+        .lc-meta { font-size: 0.8rem; opacity: 0.75; display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+        /* Form */
+        .form-section-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin: 1.25rem 0 0.75rem; }
+        .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 640px) { .form-2col { grid-template-columns: 1fr; } }
+
+        /* Radio Grade Select */
+        .grade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.5rem; }
+        .grade-opt {
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.65rem 0.9rem; border-radius: 0.5rem;
+            border: 1.5px solid #e5e7eb; cursor: pointer; font-size: 0.88rem;
+            transition: all 0.15s; background: white;
+        }
+        .grade-opt:has(input:checked) { border-color: var(--primary-color); background: var(--primary-light); color: var(--primary-dark); font-weight: 600; }
+
+        /* Payment */
+        .pay-summary { background: var(--primary-light); padding: 1.25rem; border-radius: 0.75rem; margin-bottom: 1.5rem; }
+        .pay-row { display: flex; justify-content: space-between; padding: 0.3rem 0; font-size: 0.9rem; }
+        .pay-total { display: flex; justify-content: space-between; border-top: 1px dashed #ccc; padding-top: 0.75rem; margin-top: 0.5rem; font-weight: 700; font-size: 1.1rem; color: var(--primary-dark); }
+
+        /* Quick Action Grid */
+        .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .action-card {
+            background: white; border: 1px solid #e5e7eb; border-radius: 0.75rem;
+            padding: 1.25rem; text-align: center; cursor: pointer;
+            transition: all 0.2s; text-decoration: none; color: var(--text-dark);
+        }
+        .action-card:hover { border-color: var(--primary-color); background: var(--primary-light); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .action-card i { font-size: 1.6rem; color: var(--primary-color); margin-bottom: 0.5rem; display: block; }
+        .action-card span { font-size: 0.88rem; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div style="width:44px;height:44px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0;">SL</div>
+            <div>
+                <div style="font-weight:700;font-size:0.9rem;">MoT&RD</div>
+                <div style="font-size:0.7rem;opacity:0.65;">eLicence Portal</div>
+            </div>
+        </div>
+
+        <ul class="sidebar-menu" id="sidebar-menu">
+            <!-- Injected by app.js -->
+        </ul>
+
+        <!-- Sidebar footer: user info + logout -->
+        <div style="padding:1rem;border-top:1px solid rgba(255,255,255,0.12);">
+            <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.75rem;">
+                <div style="width:32px;height:32px;background:rgba(255,255,255,0.18);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <i class="fa-solid fa-user" style="font-size:0.85rem;"></i>
+                </div>
+                <div style="min-width:0;">
+                    <div style="font-size:0.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="user-name">User</div>
+                    <div style="font-size:0.7rem;opacity:0.6;" id="user-role">Role</div>
+                </div>
+            </div>
+            <button onclick="auth.logout()"
+                style="width:100%;background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.85);padding:0.45rem;border-radius:0.4rem;cursor:pointer;font-size:0.8rem;transition:all 0.2s;"
+                onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                onmouseout="this.style.background='transparent'">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="main-content">
+
+        <header class="top-bar">
+            <h2 style="font-size:1.15rem;margin:0;color:var(--text-dark);">Dashboard</h2>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+                <span style="font-size:0.8rem;color:var(--text-light);" id="topbar-date"></span>
+                <button style="background:transparent;border:none;color:var(--text-light);cursor:pointer;font-size:1.1rem;" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <nav id="breadcrumb" aria-label="Breadcrumb" style="font-size:0.82rem;color:var(--text-light);margin-bottom:1rem;"></nav>
+
+            <!-- ══ DASHBOARD HOME ══ -->
+            <div id="dashboard-home" class="view-section">
+                <h3 style="margin-bottom:1.25rem;">Welcome Back 👋</h3>
+                <div id="admin-home" style="display:none;">
+                    <div id="admin-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.75rem;"></div>
+                    <p style="font-size:0.85rem;color:var(--text-light);">Select a figure to open the matching applications.</p>
+                </div>
+                <div id="citizen-home">
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:1.75rem;">
+                    <div class="stat-card" style="cursor:pointer;" onclick="app.navigateTo('my-licenses',{status:'Active'})">
+                        <div>
+                            <div class="stat-label">Active Licenses</div>
+                            <div class="stat-num" id="count-active">0</div>
+                        </div>
+                        <i class="fa-solid fa-id-card stat-icon"></i>
+                    </div>
+                    <div class="stat-card" style="cursor:pointer;" onclick="app.navigateTo('my-licenses',{status:'Pending Payment'})">
+                        <div>
+                            <div class="stat-label">Pending Payments</div>
+                            <div class="stat-num warn" id="count-pending">0</div>
+                        </div>
+                        <i class="fa-solid fa-file-contract stat-icon" style="color:#C05621;"></i>
+                    </div>
+                    <div class="stat-card">
+                        <div>
+                            <div class="stat-label">Registered Vehicles</div>
+                            <div class="stat-num">—</div>
+                        </div>
+                        <i class="fa-solid fa-car stat-icon"></i>
+                    </div>
+                </div>
+
+                <h4 style="margin-bottom:0.25rem;">Quick Actions</h4>
+                <div class="action-grid">
+                    <div class="action-card" onclick="app.navigateTo('new-application')">
+                        <i class="fa-solid fa-file-pen"></i>
+                        <span>New Application</span>
+                    </div>
+                    <div class="action-card" onclick="app.navigateTo('my-licenses')">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>My Licenses</span>
+                    </div>
+                    <div class="action-card" onclick="app.navigateTo('my-vehicles')">
+                        <i class="fa-solid fa-car"></i>
+                        <span>My Vehicles</span>
+                    </div>
+                    <div class="action-card" onclick="app.navigateTo('payments')">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Payments</span>
+                    </div>
+                </div>
+                </div><!-- /citizen-home -->
+            </div>
+
+            <!-- ══ NEW APPLICATION ══ -->
+            <div id="new-application" class="view-section">
+                <div class="card" style="background:white;border-top:4px solid var(--primary-color);padding:1.75rem;">
+                    <div style="margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e5e7eb;">
+                        <h2 style="font-size:1.3rem;margin-bottom:0.2rem;">Codsi Liisan Baabuur Wadid</h2>
+                        <p style="color:var(--text-light);font-size:0.85rem;">Republic of Somaliland • Ministry of Transport &amp; Roads Development</p>
+                        <p style="font-size:0.82rem;color:var(--text-light);margin-top:0.25rem;">Date: <span id="current-date"></span></p>
+                    </div>
+
+                    <form id="license-form" onsubmit="event.preventDefault(); app.submitApplication();" novalidate>
+
+                        <div class="form-section-title">Darajada Liisanka — License Grade *</div>
+                        <div class="grade-grid">
+                            <label class="grade-opt"><input type="radio" name="grade" value="A" required> A — Mootada (Motorcycle)</label>
+                            <label class="grade-opt"><input type="radio" name="grade" value="B"> B — Baabuurta yaryar (Light Vehicle)</label>
+                            <label class="grade-opt"><input type="radio" name="grade" value="C"> C — Baabuurta dhexe (Medium Truck)</label>
+                            <label class="grade-opt"><input type="radio" name="grade" value="D"> D — Basaska (Bus)</label>
+                            <label class="grade-opt"><input type="radio" name="grade" value="E"> E — Baabuurta isjiidka ah (Heavy Truck)</label>
+                            <label class="grade-opt"><input type="radio" name="grade" value="F"> F — Wiishashka (Crane / Machinery)</label>
+                        </div>
+
+                        <div class="form-section-title">Macluumaadka Qofka — Personal Information</div>
+                        <div class="form-2col">
+                            <div class="input-group" style="margin-bottom:0.75rem;">
+                                <label class="input-label">1. Magaca (Full Name) *</label>
+                                <input type="text" class="input-field" name="fullName" placeholder="Muuse Cabdi..." required>
+                            </div>
+                            <div class="input-group" style="margin-bottom:0.75rem;">
+                                <label class="input-label">2. Magaca Hooyada (Mother's Name) *</label>
+                                <input type="text" class="input-field" name="motherName" placeholder="Xaawa..." required>
+                            </div>
+                            <div class="input-group" style="margin-bottom:0.75rem;">
+                                <label class="input-label">3. Taariikhda Dhalashada (Date of Birth) *</label>
+                                <input type="date" class="input-field" name="dob" required>
+                            </div>
+                            <div class="input-group" style="margin-bottom:0.75rem;">
+                                <label class="input-label">4. Halka uu ku Dhashay (Place of Birth) *</label>
+                                <input type="text" class="input-field" name="pob" placeholder="Hargaysa" required>
+                            </div>
+                            <div class="input-group" style="margin-bottom:0.75rem;">
+                                <label class="input-label">5. Halka uu Deggan yahay (City / Village) *</label>
+                                <input type="text" class="input-field" name="village" required>
+                            </div>
+                            <div class="input-group" style="margin-bottom:0.75rem;">
+                                <label class="input-label">6. Ciwaanka (Phone / Email) *</label>
+                                <input type="text" class="input-field" name="contact" placeholder="+252..." required>
+                            </div>
+                        </div>
+
+                        <div class="form-section-title">Xaqiijinta — Confirmation</div>
+                        <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem;">
+                            <label style="display:flex;align-items:flex-start;gap:0.6rem;font-size:0.9rem;cursor:pointer;">
+                                <input type="checkbox" name="medicalCheck" required style="margin-top:2px;accent-color:var(--primary-color);">
+                                I confirm I have passed the <strong>Medical Check</strong>
+                            </label>
+                            <label style="display:flex;align-items:flex-start;gap:0.6rem;font-size:0.9rem;cursor:pointer;">
+                                <input type="checkbox" name="certify" required style="margin-top:2px;accent-color:var(--primary-color);">
+                                I certify that the information provided is true and correct.
+                            </label>
+                        </div>
+
+                        <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
+                            <button type="button" class="btn btn-outline" onclick="app.navigateTo('dashboard-home')">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-paper-plane" style="margin-right:0.4rem;"></i> Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ══ MY LICENSES ══ -->
+            <div id="my-licenses" class="view-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                    <h3>My Licenses &amp; Applications</h3>
+                    <button class="btn btn-primary" onclick="app.navigateTo('new-application')">
+                        <i class="fa-solid fa-plus"></i> New Application
+                    </button>
+                </div>
+                <div id="ml-filter" style="display:none;margin-bottom:0.75rem;font-size:0.85rem;"></div>
+                <div class="card" style="background:white;padding:0;">
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>App ID</th>
+                                    <th>Grade</th>
+                                    <th>Date Applied</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="my-licenses-body">
+                                <tr><td colspan="5" style="padding:2rem;text-align:center;color:var(--text-light);">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ MY VEHICLES ══ -->
+            <div id="my-vehicles" class="view-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                    <h3>Vehicle Registration</h3>
+                    <button class="btn btn-primary" onclick="alert('Vehicle registration form — coming in next version!')">
+                        <i class="fa-solid fa-plus"></i> Register New
+                    </button>
+                </div>
+                <p style="background:#FEECDC;color:#C05621;padding:0.6rem 1rem;border-radius:0.5rem;font-size:0.85rem;margin-bottom:1rem;">
+                    Vehicle registration is not yet connected to the backend. The entry below is sample data, not your record.</p>
+                <div class="card" style="background:white;padding:0;">
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Plate No</th>
+                                    <th>Make / Model</th>
+                                    <th>Year</th>
+                                    <th>Colour</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>SL-48291</strong></td>
+                                    <td>Toyota Vitz</td>
+                                    <td>2018</td>
+                                    <td>White</td>
+                                    <td><span class="badge badge-green">Active</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ PAYMENTS ══ -->
+            <div id="payments" class="view-section">
+                <div class="card" style="max-width:560px;margin:0 auto;background:white;">
+                    <div style="text-align:center;margin-bottom:1.5rem;">
+                        <div style="width:56px;height:56px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;color:var(--primary-color);font-size:1.4rem;">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                        <h3 style="margin-bottom:0.2rem;">Complete Payment</h3>
+                        <p style="color:var(--text-light);font-size:0.875rem;">Secure e-Government Payment Gateway</p>
+                    </div>
+
+                    <div id="pay-msg" style="display:none;text-align:center;color:var(--text-light);margin-bottom:1rem;"></div>
+                    <div id="pay-body">
+                    <div class="pay-summary">
+                        <div class="pay-row"><span style="color:var(--text-light);">Reference</span><span id="pay-ref" style="font-weight:600;">—</span></div>
+                        <div class="pay-row"><span style="color:var(--text-light);">Description</span><span id="pay-desc">—</span></div>
+                        <div class="pay-row"><span style="color:var(--text-light);">Applicant</span><span id="pay-name">—</span></div>
+                        <div class="pay-total">
+                            <span>Total Amount</span>
+                            <span id="pay-amount" style="font-size:1.4rem;">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+                        <button class="btn" style="background:#00A651;color:white;justify-content:center;"
+                            onclick="app.processPayment('Zaad / eDahab')">
+                            <i class="fa-solid fa-mobile-screen" style="margin-right:0.4rem;"></i> Zaad / eDahab
+                        </button>
+                        <button class="btn btn-primary" style="justify-content:center;"
+                            onclick="app.processPayment('Card')">
+                            <i class="fa-regular fa-credit-card" style="margin-right:0.4rem;"></i> Pay by Card
+                        </button>
+                    </div>
+                    </div><!-- /pay-body -->
+
+                    <div style="margin-top:1rem;text-align:center;">
+                        <button class="btn btn-outline" style="font-size:0.85rem;padding:0.5rem 1rem;"
+                            onclick="app.navigateTo('my-licenses')">
+                            <i class="fa-solid fa-arrow-left" style="margin-right:0.3rem;"></i> Back to My Licenses
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ ADMIN: APPLICATIONS ══ -->
+            <div id="admin-applications" class="view-section">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h3>Incoming Applications</h3>
+                    <span style="font-size:0.85rem;color:var(--text-light);">Review and approve citizen license requests</span>
+                </div>
+                <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+                    <input id="f-search" class="input-field" style="max-width:260px;" placeholder="Search ID or name…" oninput="app.applyAdminFilter(true)">
+                    <select id="f-status" class="input-field" style="max-width:200px;" onchange="app.applyAdminFilter()">
+                        <option value="">All statuses</option><option>Pending Payment</option><option>In Review</option><option>Active</option><option>Rejected</option>
+                    </select>
+                </div>
+                <div class="card" style="background:white;padding:0;">
+                    <div style="overflow-x:auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>App ID</th>
+                                    <th>Applicant</th>
+                                    <th>Grade</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body">
+                                <tr><td colspan="6" style="padding:2rem;text-align:center;color:var(--text-light);">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══ APPLICATION DETAIL ══ -->
+            <div id="application-detail" class="view-section">
+                <div class="card" id="detail-card" style="background:white;max-width:680px;"></div>
+            </div>
+
+        </div><!-- /content-area -->
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ai.js"></script>
+<script>
+    // Set date in top bar
+    document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('en-GB', {
+        weekday:'long', year:'numeric', month:'long', day:'numeric'
+    });
+</script>
+</body>
+</html>

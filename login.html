@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Somaliland MoT&RD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div style="width:60px;height:60px;background:var(--primary-color);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.3rem;margin:0 auto 1rem;">SL</div>
+            <h2>Welcome Back</h2>
+            <p style="color:var(--text-light);margin-top:0.25rem;">Login to access your dashboard</p>
+        </div>
+
+        <!-- Error message -->
+        <div id="auth-error" style="display:none;background:#FDE8E8;color:#9B1C1C;padding:0.75rem 1rem;border-radius:0.5rem;margin-bottom:1rem;font-size:0.9rem;"></div>
+
+        <form onsubmit="event.preventDefault(); auth.handleLogin(this);" novalidate>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="name@example.com" class="input-field">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="••••••••" class="input-field">
+            </div>
+            <button type="submit" class="btn btn-primary w-full">
+                <i class="fa-solid fa-right-to-bracket" style="margin-right:0.5rem;"></i> Login
+            </button>
+        </form>
+
+        <div class="auth-footer" style="margin-top:1.25rem;">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+            <br><br>
+            <a href="index.html" style="color:var(--text-light);font-size:0.875rem;">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+
+        <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid #e5e7eb;font-size:0.8rem;color:var(--text-light);text-align:center;">
+            <strong>Admin demo:</strong> admin@mot.gov.sl / admin123
+        </div>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
